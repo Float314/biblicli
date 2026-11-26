@@ -14,6 +14,10 @@ pub struct Cli {
 pub enum Commands {
     /// Setup CLI (First step. Run this if you havent!)
     Setup,
+    /// License for this Product (CLI)
+    License, 
+    /// Info about this product (CLI)
+    Info,
     /// Download entire bible in AppData or simmilar folders
     DownloadBible,
     /// Download specific Book in AppData (Use it only specifically)
@@ -48,17 +52,25 @@ pub enum Commands {
     DownloadDatabase {
         database: Databases
     }, 
-    /// Generate a random verse. 
+    /// Generate a random verse and prints on terminal. 
     GenerateVerse {
         #[arg(short, long)]
         book: Option<String>
-    }, 
+    },
+    /// Prints specified Verse on the Terminal.
     PrintPlainVerse { 
         #[arg(short, long)]
         book: String, 
         chapter: u8, 
         verse: u8,
-    }
+    }, 
+    /// Prints a chapter from the text file into the terminal
+    PrintChapter {
+        #[arg(short, long)]
+        book: String, 
+        #[arg(short, long)]
+        chapter: u8,
+    },
 }
 
 #[derive(Debug, ValueEnum, Clone)]

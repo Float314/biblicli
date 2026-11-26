@@ -18,3 +18,4 @@ pub fn ask_details() -> Result<UserDetails, Box<dyn std::error::Error>> {
 
     Ok(UserDetails { first_name: first_nam, last_name: last_nam, religion: mcq_rel.into() })
 }
+

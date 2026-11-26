@@ -6,6 +6,8 @@ mod setup;
 mod downloadbible;
 mod confess_func;
 mod read_bible;
+mod info_license;
+mod bible_enums;
 
 fn main() {
     let args = cli::Cli::parse();
@@ -35,6 +37,9 @@ fn main() {
        }
        Commands::Read { book_name, chapter } => {
            // read_bible::example_rtti();
+       }
+       Commands::License => {
+           info_license::license_show();
        }
        _ => eprintln!("{} Not implemented!", "error".red()),
     }

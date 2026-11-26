@@ -1,9 +1,35 @@
+use std::fs;
+
 // read a chapter of bible
 use crossterm::event::{self, Event, KeyCode};
 use ratatui::{
     layout::{Constraint, Layout},
     widgets::{Block, Paragraph, Wrap},
 };
+
+use crate::downloadbible::{BibleBook, get_bible_dir, new_testament_contents, old_testament_contents};
+
+pub fn matchContents_bible(bookname: String) -> Result<BibleBook, Box<dyn std::error::Error>> {
+    let ot_contents = old_testament_contents();
+    let nt_contents = new_testament_contents();
+
+    if let Some(book) = ot_contents.iter().find(|b| b.name == bookname) {
+        return Ok(*book);
+    }
+    else if let Some(book) = nt_contents.iter().find(|b| b.name == bookname) {
+        return Ok(*book);
+    } 
+    else {
+        return Err("Not able to found Book youre refrencing to.".into())
+    }
+}
+
+pub fn fetch_bible_text(book: BibleBook, chapter: u8) -> Result<String, Box<dyn std::error::Error>> {
+    let bible_contents_dir = get_bible_dir().unwrap().join(book.name);
+    let filepat = bible_contents_dir.to_str().unwrap();
+    let filepat2 = format!("{}/{}", filepat, chapter);
+    Ok(fs::read_to_string(filepat2).unwrap())
+}
 
 pub fn read_render(txt: String) -> Result<(), Box<dyn std::error::Error>> {
     let book_text = txt.to_owned(); // we use this casuse this dunction is borrowed

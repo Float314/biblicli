@@ -22,7 +22,7 @@ pub fn download_file(url: &str, dest_path: &str) -> Result<(), Box<dyn std::erro
     Ok(())
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 pub struct BibleBook {
     pub name: &'static str,
     pub chapter: u32,
