@@ -9,6 +9,12 @@ use ratatui::{
 
 use crate::downloadbible::{BibleBook, get_bible_dir, new_testament_contents, old_testament_contents};
 
+pub fn is_old_testament(book: BibleBook) -> bool {
+    if let Some(book) = old_testament_contents().iter().find(|b| b.name == book.name) {
+        return true;
+    } else { return false; }
+}
+
 pub fn matchContents_bible(bookname: String) -> Result<BibleBook, Box<dyn std::error::Error>> {
     let ot_contents = old_testament_contents();
     let nt_contents = new_testament_contents();
@@ -25,10 +31,24 @@ pub fn matchContents_bible(bookname: String) -> Result<BibleBook, Box<dyn std::e
 }
 
 pub fn fetch_bible_text(book: BibleBook, chapter: u8) -> Result<String, Box<dyn std::error::Error>> {
-    let bible_contents_dir = get_bible_dir().unwrap().join(book.name);
-    let filepat = bible_contents_dir.to_str().unwrap();
-    let filepat2 = format!("{}/{}", filepat, chapter);
-    Ok(fs::read_to_string(filepat2).unwrap())
+    let mut bible_contents_dir = get_bible_dir().unwrap();
+
+    // Reassign the path properly using `if let` or assignment
+    bible_contents_dir = if is_old_testament(book.clone()) {
+        bible_contents_dir.join("old_testament")
+    } else {
+        bible_contents_dir.join("new_testament")
+    };
+
+    // Assuming you want to include the book name/identifier and chapter in the path:
+    // (Adjust `book` formatting depending on how your enum or struct is set up)
+    let file_path = bible_contents_dir.join(format!("{}/{}.txt", book.req_str, chapter));
+
+    println!("Debug: File is in {}", file_path.clone().to_str().unwrap());
+
+    // Read the file contents
+    let contents = std::fs::read_to_string(file_path)?;
+    Ok(contents)
 }
 
 pub fn read_render(txt: String) -> Result<(), Box<dyn std::error::Error>> {
@@ -38,7 +58,7 @@ pub fn read_render(txt: String) -> Result<(), Box<dyn std::error::Error>> {
     ratatui::run(|terminal| {
         loop {
             terminal.draw(|frame| {
-                // Center the text column like a real book page
+           // Center the text column like a real book page
                 let [_, area, _] = Layout::horizontal([
                     Constraint::Fill(1),
                     Constraint::Max(120), // Max 80 chars wide for comfortable reading

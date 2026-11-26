@@ -48,10 +48,8 @@ pub enum Commands {
         #[arg(value_name = "type")]
         prayer_type: PrayerType, 
     },
-    /// Download a particular Database of Prayers. 
-    DownloadDatabase {
-        database: Databases
-    }, 
+    /// Download the whole database
+    DownloadDatabase, 
     /// Generate a random verse and prints on terminal. 
     GenerateVerse {
         #[arg(short, long)]
@@ -87,9 +85,3 @@ pub enum PrayerType {
     Thankful,
 }
 
-#[derive(Debug, ValueEnum, Clone)]
-pub enum Databases {
-    BibleJSON, 
-    PrayersJSON, 
-    All
-}

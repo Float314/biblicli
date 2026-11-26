@@ -7,4 +7,6 @@ Thank me later!
 
 ## What can you do with it? 
 
-Its made for reading bible. So uh ig figure it out? ``
+Its made for reading bible. So uh ig figure it out? 
+
+[updated contents later ig bro]
