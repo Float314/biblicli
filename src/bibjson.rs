@@ -3,6 +3,7 @@ use crate::downloadbible::get_config_dir;
 use crate::read_bible;
 use crate::downloadbible;
 use serde_json::{Value};
+use rand::rng;
 
 pub fn get_verse(book: downloadbible::BibleBook, chapter: u8, verse: u8) 
     -> Result<String, Box<dyn std::error::Error>> {
@@ -30,3 +31,5 @@ pub fn get_verse(book: downloadbible::BibleBook, chapter: u8, verse: u8)
 
     Ok(line.to_string())
 }
+
+
