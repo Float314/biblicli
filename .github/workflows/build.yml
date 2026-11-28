@@ -21,13 +21,13 @@ jobs:
         include:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
-            archive: CatSQL-x86_64-unknown-linux-gnu.tar.gz
+            archive: biblicli-x86_64-unknown-linux-gnu.tar.gz
           - os: macos-latest
             target: aarch64-apple-darwin
-            archive: CatSQL-aarch64-apple-darwin.tar.gz
+            archive: biblicli-aarch64-apple-darwin.tar.gz
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-            archive: CatSQL-x86_64-pc-windows-msvc.zip
+            archive: biblicli-x86_64-pc-windows-msvc.zip
 
     steps:
       - name: Checkout
@@ -52,7 +52,7 @@ jobs:
         run: |
           mkdir -p dist
           cp "target/${{ matrix.target }}/release/biblicli" dist/
-          cp README.md LICENSE 
+          cp README.md LICENSE dist/
           tar -czf "${{ matrix.archive }}" -C dist .
 
       - name: Package (Windows)
@@ -61,7 +61,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Copy-Item "target/${{ matrix.target }}/release/biblicli.exe" dist/
-          Copy-Item README.md, LICENSE
+          Copy-Item README.md, LICENSE dist/
           Compress-Archive -Path dist/* -DestinationPath "${{ matrix.archive }}"
 
       - name: Upload build artifact
