@@ -8,6 +8,7 @@ mod confess_func;
 mod read_bible;
 mod info_license;
 mod bible_enums;
+mod bibjson;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = cli::Cli::parse();
@@ -37,9 +38,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
        }
        Commands::Read { book_name, chapter } => {
            // read_bible::example_rtti();
-           let book = read_bible::matchContents_bible(book_name).unwrap();
-           let contents = read_bible::fetch_bible_text(book, chapter.unwrap()).unwrap();
-           read_bible::read_render(contents).unwrap();
+           let book = read_bible::match_contents_bible(book_name).unwrap();
+           let contents = read_bible::fetch_bible_text(book.clone(), chapter.unwrap()).unwrap();
+           read_bible::read_render(contents, book.name.into(), chapter.unwrap()).unwrap();
            
        }
        Commands::License => {
@@ -47,13 +48,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
        }, 
        Commands::DownloadDatabase => {
            println!("Cloning remote repository of Data gh:Float314/biblicli-data.git");
-           let repo = git2::Repository::clone(
+           let _repo = git2::Repository::clone(
                "https://github.com/Float314/biblicli-data.git",
                downloadbible::get_config_dir().unwrap()
             ).unwrap();
            println!("Database downloaded!");
            // std::fs::rename(get_config_dir().unwrap().join("bible_txt"), get_config_dir().unwrap().join("bible"));
-       }
+       },
+       Commands::PrintPlainVerse { book, chapter, verse } => {
+           let book = read_bible::match_contents_bible(book)?;
+           let verse_text = bibjson::get_verse(book, chapter, verse)?;
+           println!("{}", verse_text);
+       },
+       Commands::PrintChapter { book, chapter } => {
+           let bookc = read_bible::match_contents_bible(book).unwrap();
+           let contents = read_bible::fetch_bible_text(bookc.clone(), chapter).unwrap();
+           println!("{}", contents);
+
+       },
        _ => eprintln!("{} Not implemented!", "error".red()),
     }
 

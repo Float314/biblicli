@@ -20,15 +20,6 @@ pub enum Commands {
     Info,
     /// Download entire bible in AppData or simmilar folders
     DownloadBible,
-    /// Download specific Book in AppData (Use it only specifically)
-    DownloadSpecific {
-        #[arg(value_name = "book")]
-        book_name: String,
-        #[arg(short, long)]
-        req_alias: Option<String>, 
-        #[arg(short, long)]
-        number_of_books: Option<u8>,
-    },
     /// Download Entire Testament.
     DownloadTestament {
         #[arg(short, long)]
