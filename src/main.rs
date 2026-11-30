@@ -66,6 +66,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
            println!("{}", contents);
 
        },
+       Commands::GenerateVerse => {
+            let _b = bibjson::random_verse().unwrap();
+            println!("{}", _b);
+       }
        _ => eprintln!("{} Not implemented!", "error".red()),
     }
 

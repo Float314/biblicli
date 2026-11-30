@@ -42,10 +42,7 @@ pub enum Commands {
     /// Download the whole database
     DownloadDatabase, 
     /// Generate a random verse and prints on terminal. 
-    GenerateVerse {
-        #[arg(short, long)]
-        book: Option<String>
-    },
+    GenerateVerse,
     /// Prints specified Verse on the Terminal.
     PrintPlainVerse { 
         #[arg(short, long)]
