@@ -577,5 +577,10 @@ pub fn prayer_database_get() -> Result<String, Box<dyn std::error::Error>> {
 pub fn download_entire() -> Result<(), Box<dyn std::error::Error>> {
     old_testament_download()?;
     new_testament_download()?;
+
+    let dbprayer = prayer_database_get()?;
+    let json_path = get_config_dir().unwrap().join("prayer_db.json");
+
+    fs::write(json_path, dbprayer)?;
     Ok(())
 }
