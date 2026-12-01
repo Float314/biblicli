@@ -1,6 +1,6 @@
-// cli.rs - Structs for CLI. 
+// cli.rs - Structs for CLI.
 
-use clap::{Parser, Args, Subcommand, ValueEnum};
+use clap::{Args, Parser, Subcommand, ValueEnum};
 
 #[derive(Debug, Parser)]
 #[command(name = "biblicli")]
@@ -15,7 +15,7 @@ pub enum Commands {
     /// Setup CLI (First step. Run this if you havent!)
     Setup,
     /// License for this Product (CLI)
-    License, 
+    License,
     /// Info about this product (CLI)
     Info,
     /// Download entire bible in AppData or simmilar folders
@@ -23,37 +23,37 @@ pub enum Commands {
     /// Download Entire Testament.
     DownloadTestament {
         #[arg(short, long)]
-        testament_name: Testaments
+        testament_name: Testaments,
     },
-    /// Confess To your sin 
+    /// Confess To your sin
     Confess,
     /// Read a particular book.
     Read {
         #[arg(value_name = "book", short, long)]
-        book_name: String, 
+        book_name: String,
         #[arg(short, long)]
         chapter: Option<u8>,
     },
-    /// generate a prayer 
+    /// generate a prayer
     GeneratePrayer {
         #[arg(value_name = "type")]
-        prayer_type: PrayerType, 
+        prayer_type: PrayerType,
     },
     /// Download the whole database
-    DownloadDatabase, 
-    /// Generate a random verse and prints on terminal. 
+    DownloadDatabase,
+    /// Generate a random verse and prints on terminal.
     GenerateVerse,
     /// Prints specified Verse on the Terminal.
-    PrintPlainVerse { 
+    PrintPlainVerse {
         #[arg(short, long)]
-        book: String, 
-        chapter: u8, 
+        book: String,
+        chapter: u8,
         verse: u8,
-    }, 
+    },
     /// Prints a chapter from the text file into the terminal
     PrintChapter {
         #[arg(short, long)]
-        book: String, 
+        book: String,
         #[arg(short, long)]
         chapter: u8,
     },
@@ -61,15 +61,14 @@ pub enum Commands {
 
 #[derive(Debug, ValueEnum, Clone)]
 pub enum Testaments {
-    OldTestament, 
+    OldTestament,
     NewTestament,
     SamaritesBible,
 }
 
 #[derive(Debug, ValueEnum, Clone)]
 pub enum PrayerType {
-    Regular, 
-    DidSin, 
+    Regular,
+    DidSin,
     Thankful,
 }
-

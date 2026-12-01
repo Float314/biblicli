@@ -7,13 +7,20 @@ use ratatui::{
     widgets::{Block, Paragraph, Wrap},
 };
 
-use crate::downloadbible::{BibleBook, get_bible_dir, new_testament_contents, old_testament_contents};
+use crate::downloadbible::{
+    BibleBook, get_bible_dir, new_testament_contents, old_testament_contents,
+};
 
 pub fn is_old_testament(book: BibleBook) -> bool {
-    if let Some(book) = old_testament_contents().iter().find(|b| b.name == book.name) {
+    if let Some(book) = old_testament_contents()
+        .iter()
+        .find(|b| b.name == book.name)
+    {
         return true;
-    } else { return false; }
-} 
+    } else {
+        return false;
+    }
+}
 
 pub fn match_contents_bible(bookname: String) -> Result<BibleBook, Box<dyn std::error::Error>> {
     let ot_contents = old_testament_contents();
@@ -21,16 +28,17 @@ pub fn match_contents_bible(bookname: String) -> Result<BibleBook, Box<dyn std::
 
     if let Some(book) = ot_contents.iter().find(|b| b.name == bookname) {
         return Ok(*book);
-    }
-    else if let Some(book) = nt_contents.iter().find(|b| b.name == bookname) {
+    } else if let Some(book) = nt_contents.iter().find(|b| b.name == bookname) {
         return Ok(*book);
-    } 
-    else {
-        return Err("Not able to found Book youre refrencing to.".into())
+    } else {
+        return Err("Not able to found Book youre refrencing to.".into());
     }
 }
 
-pub fn fetch_bible_text(book: BibleBook, chapter: u8) -> Result<String, Box<dyn std::error::Error>> {
+pub fn fetch_bible_text(
+    book: BibleBook,
+    chapter: u8,
+) -> Result<String, Box<dyn std::error::Error>> {
     let mut bible_contents_dir = get_bible_dir().unwrap();
 
     // Reassign the path properly using `if let` or assignment
@@ -51,14 +59,18 @@ pub fn fetch_bible_text(book: BibleBook, chapter: u8) -> Result<String, Box<dyn 
     Ok(contents)
 }
 
-pub fn read_render(txt: String, book: String, chapter: u8) -> Result<(), Box<dyn std::error::Error>> {
+pub fn read_render(
+    txt: String,
+    book: String,
+    chapter: u8,
+) -> Result<(), Box<dyn std::error::Error>> {
     let book_text = txt.to_owned(); // we use this casuse this dunction is borrowed
     let mut scroll: u16 = 0;
 
     ratatui::run(|terminal| {
         loop {
             terminal.draw(|frame| {
-           // Center the text column like a real book page
+                // Center the text column like a real book page
                 let [_, area, _] = Layout::horizontal([
                     Constraint::Fill(1),
                     Constraint::Max(120), // Max 80 chars wide for comfortable reading
@@ -69,7 +81,10 @@ pub fn read_render(txt: String, book: String, chapter: u8) -> Result<(), Box<dyn
                 let page = Paragraph::new(book_text.as_str())
                     .wrap(Wrap { trim: false })
                     .scroll((scroll, 0))
-                    .block(Block::bordered().title(format!("{} chapter {} World English bible", book, chapter)));
+                    .block(
+                        Block::bordered()
+                            .title(format!("{} chapter {} World English bible", book, chapter)),
+                    );
 
                 frame.render_widget(page, area);
             })?;
@@ -89,4 +104,3 @@ pub fn read_render(txt: String, book: String, chapter: u8) -> Result<(), Box<dyn
         Ok(())
     })
 }
-

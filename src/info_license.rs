@@ -1,7 +1,8 @@
 use colorize::AnsiColor;
 
 pub fn license_show() {
-    let license = format!("
+    let license = format!(
+        "
    Copyright (C) 2026, {} 
 
    Licensed under the Apache License, Version 2.0 (the 'License');
@@ -14,9 +15,14 @@ pub fn license_show() {
    distributed under the License is distributed on an 'AS IS' BASIS,
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
-   limitations under the License. ", "Float314".blue().bold());
-  
-    println!("Biblicli is licensed under the {}. \n{license}", "Apache 2.0 License".yellow().bold())
+   limitations under the License. ",
+        "Float314".blue().bold()
+    );
+
+    println!(
+        "Biblicli is licensed under the {}. \n{license}",
+        "Apache 2.0 License".yellow().bold()
+    )
 }
 
 pub fn info_cli() {
