@@ -2,12 +2,12 @@
 use std::fs; 
 use dirs;
 use colorize::AnsiColor;
-use serde::{Serialize, Deserialize, Deserializer};
-use rand::seq::{IndexedRandom, SliceRandom};
+use serde::{Serialize, Deserialize};
+use rand::seq::IndexedRandom;
 use crate::downloadbible;
 
 #[derive(Serialize, Deserialize, Debug, Clone)] 
-pub struct prayer_info {
+pub struct PrayerInfo {
     pub id: String, 
     #[serde(alias = "tilte", alias = "title")]
     pub title: String,
@@ -18,7 +18,7 @@ pub struct prayer_info {
 }
 
 pub fn generate_prayer() 
-    -> Result<prayer_info, Box<dyn std::error::Error>> 
+    -> Result<PrayerInfo, Box<dyn std::error::Error>> 
 {
    let prayer_json_path = dirs::config_dir().unwrap().join("prayer_db.json");
    match fs::exists(&prayer_json_path) {
@@ -35,7 +35,7 @@ pub fn generate_prayer()
        }
    };
 
-   let prayers: Vec<prayer_info> = serde_json::from_str(fs::read_to_string(&prayer_json_path)?.as_str())?;
+   let prayers: Vec<PrayerInfo> = serde_json::from_str(fs::read_to_string(&prayer_json_path)?.as_str())?;
    let mut rng = rand::rng();
     let random_prayer = prayers.choose(&mut rng).ok_or("Failed to pick Prayer!")?;
 

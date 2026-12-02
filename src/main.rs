@@ -1,11 +1,6 @@
 mod cli;
-use crate::{
-    cli::Commands,
-    downloadbible::{get_config_dir, samarites_testament_download},
-    read_bible::read_render,
-};
-use clap::{Args, Parser};
-use colorize::AnsiColor;
+use crate::cli::Commands;
+use clap::Parser;
 mod bibjson;
 mod bible_enums;
 mod confess_func;
@@ -13,7 +8,6 @@ mod downloadbible;
 mod info_license;
 mod read_bible;
 mod setup;
-use serde::Deserialize;
 mod prayergen;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -21,7 +15,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match args.command {
         Commands::Setup => {
-            let _ = setup::ask_details();
+            let _det = setup::ask_details()?;
+            let _ = setup::store_details_in_file(_det)?;
         }
         Commands::DownloadTestament { testament_name } => match testament_name {
             cli::Testaments::OldTestament => {
@@ -83,8 +78,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let _p = prayergen::generate_prayer()?;
             println!("Prayer Title: {}\n", _p.title);
             println!("{}", _p.prayer_text);
-        }
-        _ => eprintln!("{} Not implemented!", "error".red()),
+        }, 
+        Commands::Info => {
+            info_license::info_cli();
+        },    
     }
 
     Ok(())

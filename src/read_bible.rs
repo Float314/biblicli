@@ -1,4 +1,3 @@
-use std::fs;
 
 // read a chapter of bible
 use crossterm::event::{self, Event, KeyCode};
@@ -12,7 +11,7 @@ use crate::downloadbible::{
 };
 
 pub fn is_old_testament(book: BibleBook) -> bool {
-    if let Some(book) = old_testament_contents()
+    if let Some(_book) = old_testament_contents()
         .iter()
         .find(|b| b.name == book.name)
     {

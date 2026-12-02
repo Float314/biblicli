@@ -26,5 +26,5 @@ pub fn license_show() {
 }
 
 pub fn info_cli() {
-    // ...
+    println!("Biblicli - Read bible in your own terminal!");
 }

@@ -1,11 +1,10 @@
 // file to download the entire bible or testaments
 use colorize::AnsiColor;
 use dirs;
-use indicatif::{ProgressBar, ProgressIterator, ProgressStyle};
+use indicatif::{ProgressBar, ProgressStyle};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::{fs, fs::File};
-use ureq::get;
 
 pub fn download_file(url: &str, dest_path: &str) -> Result<(), Box<dyn std::error::Error>> {
     // Ensure the parent directory exists

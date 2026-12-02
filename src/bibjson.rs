@@ -1,9 +1,8 @@
-use crate::downloadbible::BibleBook;
 use crate::downloadbible::get_config_dir;
 // bible json
 use crate::downloadbible;
 use crate::read_bible;
-use rand::{rng, seq::IndexedRandom};
+use rand::seq::IndexedRandom;
 use serde_json::Value;
 
 pub fn fetch_number_of_verses(jsontext: String) -> Option<usize> {

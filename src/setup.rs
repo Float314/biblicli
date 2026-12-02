@@ -1,8 +1,9 @@
-use colorize::AnsiColor;
-use inquire::{Select, Text};
-use inquire_derive::Selectable;
+use std::io::BufWriter;
 
-#[derive(Debug)]
+use inquire::{Select, Text};
+use serde::{Serialize, Deserialize};
+
+#[derive(Debug, Deserialize, Serialize)]
 pub struct UserDetails {
     first_name: String,
     last_name: String,
@@ -20,4 +21,13 @@ pub fn ask_details() -> Result<UserDetails, Box<dyn std::error::Error>> {
         last_name: last_nam,
         religion: mcq_rel.into(),
     })
+}
+
+pub fn store_details_in_file(udet: UserDetails) -> Result<(), Box<dyn std::error::Error>> {
+    let fil = std::fs::File::create(dirs::config_dir().unwrap().join("user.json"))?;
+    let writer = BufWriter::new(fil);
+
+    serde_json::to_writer_pretty(writer, &udet)?;
+
+    Ok(())
 }

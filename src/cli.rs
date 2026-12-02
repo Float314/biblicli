@@ -1,6 +1,6 @@
 // cli.rs - Structs for CLI.
 
-use clap::{Args, Parser, Subcommand, ValueEnum};
+use clap::{Parser, Subcommand, ValueEnum};
 
 #[derive(Debug, Parser)]
 #[command(name = "biblicli")]
