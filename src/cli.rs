@@ -35,10 +35,7 @@ pub enum Commands {
         chapter: Option<u8>,
     },
     /// generate a prayer
-    GeneratePrayer {
-        #[arg(value_name = "type")]
-        prayer_type: PrayerType,
-    },
+    GeneratePrayer,
     /// Download the whole database
     DownloadDatabase,
     /// Generate a random verse and prints on terminal.

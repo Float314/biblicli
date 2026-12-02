@@ -14,12 +14,7 @@ mod info_license;
 mod read_bible;
 mod setup;
 use serde::Deserialize;
-
-#[derive(Deserialize, Debug)]
-struct Prayer {
-    #[serde(alias = "tilte", alias = "title")]
-    title: Option<String>,
-}
+mod prayergen;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = cli::Cli::parse();
@@ -83,6 +78,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::GenerateVerse => {
             let _b = bibjson::random_verse().unwrap();
             println!("{}", _b);
+        }, 
+        Commands::GeneratePrayer => {
+            let _p = prayergen::generate_prayer()?;
+            println!("Prayer Title: {}\n", _p.title);
+            println!("{}", _p.prayer_text);
         }
         _ => eprintln!("{} Not implemented!", "error".red()),
     }
